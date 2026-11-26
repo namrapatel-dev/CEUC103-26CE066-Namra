@@ -1,0 +1,169 @@
+#include <iostream>
+using namespace std;
+int main(){
+    char enrollmentno[50],studentname[50],branch[50],mobileno[50];
+    int semester,choice,isregisterd=0,marksentered=0;
+    float maths,physics,CPF,total,average,percentage;
+cout<< "************************************************" <<endl;
+cout<< "          STUDENT RECORD MANAGEMENT             " <<endl;
+cout<< "************************************************" <<endl;
+cout<<"\n";
+m:cout<<"\n";
+cout<<"\n--------------MAIN MENU--------------";
+cout<<"\n";
+cout<<"\n1. Register New Student";
+cout<<"\n2. Display Student Record";
+cout<<"\n3. Enter Student Marks";
+cout<<"\n4. Display Academic Result";
+cout<<"\n5. Exit";
+cout<<"\n";
+cout<<"\nEnter Your Choice : ";
+cin>>choice;
+switch (choice) {
+
+case 1:
+    cout<<"\n---------------------------";
+    cout<<"\nStudent Registration";
+    cout<<"\n---------------------------";
+cout<< "\nEnter Enrollment Number : ";
+cin >> enrollmentno;
+cout<< "Student Name            : ";
+cin>> studentname;
+cout<< "Branch                  : ";
+cin>> branch;
+x:cout<<"Semester                : ";
+cin>> semester;
+if (semester < 1 || semester > 8){
+    cout << "Error: Invalid Semester.\n";
+    goto x;
+}
+
+cout<< "Mobile Number           : ";
+cin>> mobileno;
+cout<<"\nStudent Registered Successfully";
+isregisterd=1;
+goto m;
+break;
+case 3:
+    if(isregisterd==0)
+    {
+        cout<<"\nPlease register student first";
+        goto m;
+    }
+cout<<"\n";
+cout<<"\n-------------------------------------";
+cout<<"\n          ENTER STUDENT MARKS          ";
+cout<<"\n-------------------------------------";
+cout<<"\n";
+cout<<"\nEnter Mathematics Marks          :";
+cin>>maths;
+cout<<"\nEnter Physics marks              :";
+cin>>physics;
+cout<<"\nEnter Computer Programming Marks :";
+cin>>CPF;
+cout<<"\nMarks Enter Successfully";
+marksentered=1;
+goto m;
+break;
+case 4:
+    if(marksentered==0)
+    {
+        cout<<"No marks entered yet.Please choose option 3 first.";
+    }
+    else{
+total= maths+physics+CPF;
+average= total/3.0;
+percentage= (total/300.0)*100;
+cout<<"\n";
+cout<<"\n-----------------------------------";
+ cout<<"\n          Academic Result          ";
+ cout<<"\n-----------------------------------";
+ cout<<"\n";
+ cout<<"\nTotal Marks   :"<<total;
+ cout<<"\nAverage Marks :"<<average;
+ cout<<"\nPercentage    :"<<percentage<<"%";
+ if (percentage>=40)
+ {
+     cout<<"\n";
+     cout<<"\n Result              : PASS ";
+     cout<<"\n";
+     cout<<"\n CONGRATULATIONS! YOU HAVE SUCCESSFULLY PASS ";
+     cout<<"\n";
+ }
+
+ else{
+        cout<<"\n";
+    cout<<"\n Result               : FAIL ";
+    cout<<"\n DO BETTER IN NEXT EXAM ";
+ cout<<"\n";
+ }
+ if (percentage>=90&&percentage<=100)
+ {
+     cout<<"\n Grade               : O ";
+     cout<<"\n Performance         : Outstanding ";
+ }
+ else if (percentage>=80)
+   {
+
+      cout<<"\n Grade              : A+";
+      cout<<"\n Performance        : Excellent ";
+   }
+
+   else if (percentage>=70)
+   {
+       cout<<"\n Grade               : A ";
+       cout<<"\n Performance         : Very Good";
+   }
+   else if (percentage>=60)
+   {
+       cout<<"\n Grade               : B+ ";
+       cout<<"\n Performance         : Good";
+   }
+   else if (percentage>=50)
+   {
+       cout<<"\n Grade               : B ";
+       cout<<"\n Performance         : Satisfacotry";
+   }
+   else if (percentage>=40)
+   {
+       cout<<"\n Grade               : C ";
+       cout<<"\n Performance         : Needs Improvement";
+   }
+   else
+   {
+       cout<<"\n Grade               : F ";
+       cout<<"\n Performance         : Failed";
+   }
+      cout<<"\n";
+      goto m;
+    }
+      break;
+      case 2:
+          if(isregisterd==0)
+          {
+              cout<<"\nNo student registered yet.Please choose option 1 first.";
+          }
+          else{
+      cout << "\n--------------------------";
+      cout << "\nStudent Information";
+      cout << "\n--------------------------";
+      cout << "\nEnrollment Number :" << enrollmentno;
+      cout << "\nStudent Name      :" << studentname;
+      cout << "\nBranch            :" << branch;
+      cout << "\nSemester          :" << semester;
+      cout << "\nMobile Number     :" << mobileno;
+      cout << "\n--------------------------";
+      goto m;
+          }
+      break;
+      case 5:
+        cout<< "\nThank You";
+        return 0;
+      default:
+        cout<<"\n Invalid Choice. Please try again.";
+        goto m;
+}
+return 0;
+
+}
+
